@@ -1,0 +1,1 @@
+You can register service providers by adding them to `provides/Providers.php`. Be sure to run `php artisan optimize` in the main application after modifying the array.
