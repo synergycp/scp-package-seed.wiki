@@ -1,0 +1,1 @@
+API Routes are defined in `ServiceProvider`s, see [ReportRoutesProvider](https://github.com/synergycp/scp-package-abuse/blob/master/app/Report/ReportRoutesProvider.php) from the Abuse Package for an example.
