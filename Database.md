@@ -2,7 +2,7 @@ All packages have full access to modifying the database schema via Laravel migra
 
 To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application, for instance:
 
-```
+```php
     /**
      * @param string $name
      * @param array  $info
