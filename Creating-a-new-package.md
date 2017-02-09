@@ -1,0 +1,4 @@
+- fork base package (`scp-package-seed`) and clone into `packages/` folder of Synergy.
+- change folder name to the name of your package, in all lowercase.
+- change namespace in all files accordingly (replace `ExamplePackage` with your namespace)
+- update `config/packages.php` in main Synergy installation.
