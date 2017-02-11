@@ -1,6 +1,17 @@
 All packages have full access to modifying the database schema via Laravel migrations. It is recommended, though not required, to prefix all table names with `pkg_<your package name>_`, e.g. `pkg_abuse_`.
 
-To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application, for instance:
+To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application, for instance adding Setting Groups and Settings:
+
+Once you have completed the migration code, you can run this command from the main application:
+
+```bash
+php artisan migrate --path=packages/$PACKAGE/database/migrations
+```
+
+and `php artisan migrate:rollback` to roll back the migration.
+
+## Settings 
+The `App\Support\Database\Migration` class has helpful methods for adding Settings and Setting Groups:
 
 ```php
     /**
@@ -21,11 +32,3 @@ To create a migration, create a class in the package's `database/migrations` dir
      */
     protected function addSetting(SettingGroup $group, $type, $name, array $info = []);
 ``` 
-
-Once you have completed the migration code, you can run this command from the main application:
-
-```bash
-php artisan migrate --path=packages/$PACKAGE/database/migrations
-```
-
-and `php artisan migrate:rollback` to roll back the migration.
