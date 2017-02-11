@@ -33,4 +33,4 @@ The `App\Support\Database\Migration` class has helpful methods for adding Settin
     protected function addSetting(SettingGroup $group, $type, $name, array $info = []);
 ``` 
 
-Once a Setting has been added to the database (after the migrations have been run) you will see it on the Settings page of the application. The setting is also accessible at `app()->Settings->{$settingName}`.
+Once a Setting has been added to the database (after the migrations have been run) you will see it on the Settings page of the application. The setting value is accessible at `app()->Settings->{$settingName}`.
