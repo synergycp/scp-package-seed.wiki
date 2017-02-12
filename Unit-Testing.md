@@ -19,3 +19,18 @@ public function setUp()
     ]);
 }
 ```
+
+You should be sure to delete all the testing items that were created at the end of each test:
+
+```php
+public function tearDown()
+{
+    parent::tearDown();
+
+    $this->delete(
+        $this->server->url()
+    );
+}
+```
+
+Using the API to delete (`$this->delete(...)`) the items you create (in the right order) will automatically delete any relationships that are preventing the `Model` from being deleted.
