@@ -1,0 +1,21 @@
+It is highly recommended that all packages make extensive use of tests to prevent bugs.
+
+You can add a `tests` directory to any directory in the `app` folder of the package. You can run all the package's tests using `phpunit` or run a specific test/directory of tests using `phpunit app/Report` for example. `scp-package-seed` comes with a `phpunit.xml` already in place that you are welcome to modify as necessary.
+
+All tests should extend `App\Support\Test\TestCase` to make use of the methods there, e.g. `auth`, `authNewClient`, etc.
+
+## Factories
+Factories are useful for generating `Model`s. You can use factories like so:
+
+```php
+public function setUp()
+{
+    parent::setUp();
+
+    $this->server = factory(\App\Server\Server::class)->create([
+        // This attribute map will be applied to the Server automatically,
+        // and the server will be created and saved for you.
+        'billing_date' => '<some value>',
+    ]);
+}
+```
