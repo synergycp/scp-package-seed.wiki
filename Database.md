@@ -33,4 +33,17 @@ The `App\Support\Database\Migration` class has helpful methods for adding Settin
     protected function addSetting(SettingGroup $group, $type, $name, array $info = []);
 ``` 
 
+Example Usage:
+
+```
+public function up()
+{
+    $group = $this->addSettingGroup('Abuse Reports');
+    $this->addSetting($group, Setting::TYPE_TEXT, 'pkg.abuse.report.threshold', [
+        'validator' => Setting::VALID_INT,
+        'value' => 7,
+    ]);
+}
+```
+
 Once a Setting has been added to the database (after the migrations have been run) you will see it on the Settings page of the application. The setting value is accessible at `app()->Settings->{$settingName}`.
