@@ -35,7 +35,7 @@ The `App\Support\Database\Migration` class has helpful methods for adding Settin
 
 Example Usage:
 
-```
+```php
 public function up()
 {
     $group = $this->addSettingGroup('Abuse Reports');
@@ -43,6 +43,11 @@ public function up()
         'validator' => Setting::VALID_INT,
         'value' => 7,
     ]);
+}
+
+public function down()
+{
+    $this->deleteSettingGroup('Abuse Reports');
 }
 ```
 
