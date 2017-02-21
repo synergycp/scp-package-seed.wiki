@@ -1,7 +1,7 @@
 The SynergyCP API is laid out in a RESTful format. Below are some helpful recommendations for sticking to this format. It will help to familiarize yourself with the [Directory Structure](https://github.com/synergycp/scp-package-seed/wiki/Directory-Structure) first.
 
  - By default, the package is accessible via the API at `/api/pkg/<package>`.
- - When creating a new RESTful resource, it should have its own directory like `Report` from [Abuse Reports](https://github.com/synergycp/scp-package-abuse).
+ - When creating a new RESTful resource, it should have its own directory like `Report` from [Abuse Reports](https://github.com/synergycp/scp-package-abuse/tree/master/app/Report).
   - You can generate this directory using `php artisan pkg:dev:scaffold:api` from the [Developer Package](https://github.com/synergycp/scp-package-dev).
   - Don't forget to add the `ServiceProvider` from that directory to the `ServiceProvider` of the parent directory if there is one, or to the `provides/Providers.php` file otherwise.
   - Once `php artisan route:cache` is run, the following RESTful API will be available (using `Report` as an example, starting from `/api/pkg/abuse`)
