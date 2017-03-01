@@ -1,8 +1,10 @@
+## Migrations
 All packages have full access to modifying the database schema via Laravel migrations. It is recommended, though not required, to prefix all table names with `pkg_<your package name>_`, e.g. `pkg_abuse_`.
 
-To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application, for instance adding Setting Groups and Settings:
+### Creating a Migration
+To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application.
 
-Once you have completed the migration code, you can run this command from the main application:
+Once you have completed writing the migration, you can run this command from the main application:
 
 ```bash
 php artisan migrate --path=packages/$PACKAGE/database/migrations
@@ -10,7 +12,39 @@ php artisan migrate --path=packages/$PACKAGE/database/migrations
 
 and `php artisan migrate:rollback` to roll back the migration.
 
-## Settings 
+### Custom Types
+There are some custom types made available by the `Migration` class. Make sure to use `$this->schema()->` instead of `Schema::` to get access to the custom `Blueprint`. The custom `Blueprint` class (usually stored as `$table`) has the following methods for custom types:
+
+```php
+    /**
+     * A column that stores the binary representation of an IP address.
+     *
+     * @param string $column
+     *
+     * @return \Illuminate\Support\Fluent
+     */
+    public function ip($column);
+
+    /**
+     * @param string $column
+     * @param array $parameters
+     *
+     * @return \Illuminate\Support\Fluent
+     */
+    public function varbinary($column, array $parameters);
+```
+
+Example Usage:
+
+```php
+    $this->schema()->create('some_table', function (Blueprint $table) {
+        $table->increments('id');
+        $table->ip('ip')->unique();
+        $table->timestamps();
+    });
+```
+
+### Settings 
 The `App\Support\Database\Migration` class has helpful methods for adding Settings and Setting Groups:
 
 ```php
