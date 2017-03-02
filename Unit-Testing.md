@@ -4,6 +4,40 @@ You can add a `tests` directory to any directory in the `app` folder of the pack
 
 All tests should extend `App\Support\Test\TestCase` to make use of the methods there, e.g. `auth`, `authNewClient`, etc.
 
+## Auth
+Numerous authentication methods are available:
+
+```php
+    /**
+     * @param Authenticatable $user
+     *
+     * @return Authenticatable
+     */
+    public function auth(Authenticatable $user);
+
+    /**
+     * @return $this
+     */
+    public function logout();
+
+    /**
+     * Authorize as a new Administrator.
+     *
+     * @param string $username
+     * @param string $password
+     *
+     * @return Admin
+     */
+    public function authNewAdmin($username = '_testing_', $password = '_testing_');
+
+    /**
+     * Authorize as a client.
+     *
+     * @return Client
+     */
+    public function authNewClient();
+```
+
 ## Factories
 Factories are useful for generating `Model`s. You can use factories like so:
 
@@ -34,3 +68,4 @@ public function tearDown()
 ```
 
 Using the API to delete (`$this->delete(...)`) the items you create (in the right order) will automatically delete any relationships that are preventing the `Model` from being deleted.
+
