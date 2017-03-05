@@ -1,0 +1,4 @@
+- Copy the package into `packages` in its own folder.
+- Login to the Synergy Container as the deploy user.
+- Update `PACKAGES=` variable in `.env` in main Synergy installation by adding the folder name of the new package.
+- Run `php artisan config:cache`.
