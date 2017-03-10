@@ -32,4 +32,4 @@ class ClientPasswordResetEmail extends EmailListener
 }
 ```
 
-Add this class as a listener for the `Event` that should send the email.
+Where `client_password_reset.tpl` is the name of the created email template. Add this class as a listener for the `Event` that should send the email.
