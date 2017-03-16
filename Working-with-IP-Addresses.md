@@ -2,7 +2,6 @@
 Create `IpAddress` objects out of strings.
 
 ```php
-<?php
 
 $ips = app(App\Ip\IpService::class);
 $text = implode("\n", [
@@ -15,4 +14,10 @@ $result = [
     "1.1.1.1",
     "1.2.3.4",
 ];
+```
+
+```ruby
+require 'redcarpet'
+markdown = Redcarpet.new("Hello World!")
+puts markdown.to_html
 ```
