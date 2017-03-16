@@ -2,7 +2,6 @@
 Create `IpAddress` objects out of strings.
 
 ```php
-<?php
 $ips = app(App\Ip\IpService::class);
 $text = implode("\n", [
     "some useless text 1.1.1.1",
