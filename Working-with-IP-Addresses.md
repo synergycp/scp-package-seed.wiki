@@ -17,9 +17,12 @@ $result = [
 
 ```php
 $result = $ips->make("127.0.0.1");
-$result->forDB(); // == \DB::raw("X'".$result->hex()."'")
+$result->forDB(); // == \DB::raw("X'".$result->hex()."'") == \DB::raw("X'7f000001'")
 $result->hex(); // == '7f000001'
 $result->str(); // == (string) $result == '127.0.0.1'
 $result->binary(); // == inet_pton('127.0.0.1') == "\x7F\0\0\x01"
 $result->asLong(); // == 2130706433
 ```
+
+## Database Storage
+IPs should be stored using the IP [Custom Type](https://github.com/synergycp/scp-package-seed/wiki/Database#custom-types). This is a binary representation of the IP which can be used to easily and efficiently compute IP overlaps. Note that the IP custom type can store an IPv6 or IPv4 address. The database representation of an `IpAddress` is computed with the `->hex()` method, but it is best to use the `->forDB()` method which wraps it in a DB expression, adding the required `X'<value>'` to specify to MySQL that it is in hexadecimal format.
