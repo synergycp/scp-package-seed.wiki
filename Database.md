@@ -88,6 +88,7 @@ public function down()
 Once a Setting has been added to the database (after the migrations have been run) you will see it on the Settings page of the application. The setting value is accessible at `app()->Settings->{$settingName}`.
 
 ### Email Templates
+
 ```php
     /**
      * @param string $name
