@@ -16,7 +16,7 @@
 ## IP Entity (`App\Entity\Entity`)
 | Relationship | Relevant Joins | Type | Class | 
 |-|-|-|-|
-| owner | scopeJoinServer, scopeJoinServerPort | morphTo | currently, only `App\Server\Port\Port` |
+| owner | scopeJoinServer, scopeJoinServerPort | morphTo | currently, only `App\Server\Port\Port`. In the future, `App\Hub\Hub`? |
 | group | scopeJoinGroup | belongsTo | `App\Group\Group` |
 
 ## IP Group (`App\Group\Group`)
