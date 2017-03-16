@@ -14,3 +14,12 @@ $result = [
     "1.2.3.4",
 ];
 ```
+
+```php
+$result = $ips->make("127.0.0.1");
+$result->forDB(); // == \DB::raw("X'".$result->hex()."'")
+$result->hex(); // == '7f000001'
+$result->str(); // == (string) $result == '127.0.0.1'
+$result->binary(); // == inet_pton('127.0.0.1') == "\x7F\0\0\x01"
+$result->asLong(); // == 2130706433
+```
