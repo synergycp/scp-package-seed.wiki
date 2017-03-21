@@ -69,3 +69,43 @@ public function tearDown()
 
 Using the API to delete (`$this->delete(...)`) the items you create (in the right order) will automatically delete any relationships that are preventing the `Model` from being deleted.
 
+## Mocks
+
+Mocks are classes that pretend to be another class. So if you had a Mock `Carbon` instance and called the `gt` method on it, the Mock would throw an error that `gt` is not mocked. In this way, we can specify the exact methods we expect to be called on any mocked object when it is used by a Service we are testing.
+
+```php
+class Service
+{
+    public function __construct(OtherService $other)
+    {
+        $this->other = $other;
+    }
+
+    public function doSomething(Carbon $date)
+    {
+        if ($date->gt($this->other->someDate()) {
+            $this->other->something($date);
+            return;
+        }
+
+        $this->other->somethingElse($date);
+    }
+}
+
+$service = new Service(
+    $other = Mockery::mock(OtherService::class)
+);
+$date = Mockery::mock(Carbon::class);
+$otherDate = Mockery::mock(Carbon::class);
+
+$service->doSomething($date); // This errors! `gt` is not mocked.
+
+$other->shouldReceive('someDate')->andReturn($otherDate);
+$date
+    ->shouldReceive('gt')
+    ->with($otherDate)
+    ->andReturn(true)
+;
+
+$other->shouldReceive('something')->with($date);
+```
