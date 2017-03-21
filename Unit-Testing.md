@@ -73,7 +73,7 @@ Using the API to delete (`$this->delete(...)`) the items you create (in the righ
 
 Mocks are classes that pretend to be another class. So if you had a Mock `Carbon` instance and called the `gt` method on it, the Mock would throw an error that the `gt` method is not mocked. If you ran `->shouldReceive('gt')`, the Mock would allow the `gt` function to be run. In this way, we can specify the exact methods we expect to be called on any mocked object when it is used by a Service we are testing. Also, we can check that the arguments sent to these methods are correct and we can specify return values for the mocked methods.
 
-Unit tests should only verify that **one single class** works as expected. If a class has any injected dependencies on other classes, those classes should be mocked. If the class fires any events, for instance, it should be done through a mocked `EventDispatcher`
+Unit tests should only verify that **one single class** works as expected. If a class has any injected dependencies on other classes, those classes should be mocked. If the class fires any events, for instance, it should be done through a mocked `EventDispatcher`. Here's an example Unit Test using mocks:
 
 ```php
 class Service
@@ -137,3 +137,5 @@ class ServiceTest extends TestCase
         $this->other->shouldReceive('dateIsLess')->with($date);
     }
 ```
+
+In this way, we are able to verify that the logic in the Service works exactly as expected.
