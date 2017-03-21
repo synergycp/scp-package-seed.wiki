@@ -136,6 +136,10 @@ class ServiceTest extends TestCase
         
         $this->other->shouldReceive('dateIsLess')->with($date);
     }
+}
 ```
 
 In this way, we are able to verify that the logic in the Service works exactly as expected.
+
+### But wait, now my objects aren't getting modified by the Service's dependencies!
+In the example above, if `OtherService::dateIsLess` normally modifies `$date`, we will no longer have that modification happening in the unit test. This is actually good behavior. We want a single unit test to only test a single class' logic. `OtherService` should be tested by a separate TestCase that verifies that it works as expected. If `OtherService` and `Service` are both tested properly, we will detect any change in the logic of either because the unit tests will fail. Then, we can adjust the unit tests to work with the new logic.
