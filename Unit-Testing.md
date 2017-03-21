@@ -86,28 +86,54 @@ class Service
     public function doSomething(Carbon $date)
     {
         if ($date->gt($this->other->someDate()) {
-            $this->other->something($date);
+            $this->other->dateIsGreater($date);
             return;
         }
 
-        $this->other->somethingElse($date);
+        $this->other->dateIsLess($date);
     }
 }
 
-$service = new Service(
-    $other = Mockery::mock(OtherService::class)
-);
-$date = Mockery::mock(Carbon::class);
-$otherDate = Mockery::mock(Carbon::class);
+class ServiceTest extends TestCase
+{
+    public function setUp()
+    {
+        parent::setUp();
 
-$service->doSomething($date); // This errors! `gt` is not mocked.
+        $this->service = new Service(
+            $this->other = Mockery::mock(OtherService::class)
+        );
+    }
 
-$other->shouldReceive('someDate')->andReturn($otherDate);
-$date
-    ->shouldReceive('gt')
-    ->with($otherDate)
-    ->andReturn(true)
-;
+    public function testDateGreater()
+    {
+        $date = Mockery::mock(Carbon::class);
+        $otherDate = Mockery::mock(Carbon::class);
 
-$other->shouldReceive('something')->with($date);
+        $this->service->doSomething($date); // This errors, don't do this yet! `gt` is not mocked.
+
+        $this->other->shouldReceive('someDate')->andReturn($otherDate);
+        $date
+            ->shouldReceive('gt')
+            ->with($otherDate)
+            ->andReturn(true)
+        ;
+        
+        $this->other->shouldReceive('dateIsGreater')->with($date);
+    }
+
+    public function testDateGreater()
+    {
+        $date = Mockery::mock(Carbon::class);
+        $otherDate = Mockery::mock(Carbon::class);
+
+        $this->other->shouldReceive('someDate')->andReturn($otherDate);
+        $date
+            ->shouldReceive('gt')
+            ->with($otherDate)
+            ->andReturn(false)
+        ;
+        
+        $this->other->shouldReceive('dateIsLess')->with($date);
+    }
 ```
