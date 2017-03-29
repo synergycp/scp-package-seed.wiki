@@ -45,3 +45,9 @@ $this->orders = [
     },
 ];
 ```
+
+## Transformers
+
+Transformers take Models and convert them to arrays to be printed on the API.
+
+Please see [this example](https://github.com/synergycp/scp-package-abuse/blob/master/app/Report/ReportTransformer.php#L62) from the Abuse Package for how to transform a Relationship. Note the `itemPreload` for speed.
