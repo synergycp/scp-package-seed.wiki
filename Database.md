@@ -2,7 +2,13 @@
 All packages have full access to modifying the database schema via Laravel migrations. It is recommended, though not required, to prefix all table names with `pkg_<your package name>_`, e.g. `pkg_abuse_`.
 
 ### Creating a Migration
-To create a migration, create a class in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. The `Migration` class provides handy methods for interacting with the SynergyCP application.
+To create a migration, run:
+
+```bash
+php artisan make:migration --path=packages/$PACKAGE/database/migrations <Migration Name>
+```
+
+Then modify the migration which will be in the package's `database/migrations` directory and make it extend `App\Support\Database\Migration`. This `Migration` class provides handy methods for interacting with the SynergyCP application.
 
 Once you have completed writing the migration, you can run this command from the main application:
 
