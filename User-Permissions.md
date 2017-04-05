@@ -1,3 +1,20 @@
+The `App\Auth\Permission\PermissionService` class checks the user permissions (admins and integrations are the only users that have permissions).
+
+```php
+if (!$this->permission->has('system.integrations.read')) {
+    abort(403, 'You do not have access to Integrations');
+}
+
+// User must have permission to both read and write.
+if (!$this->permission->has(['system.integrations.read', 'system.integrations.write'])) {
+}
+
+// User must have permission to both read and (write or other).
+if (!$this->permission->has(['system.integrations.read', 'system.integrations.write|system.integrations.other'])) {
+}
+
+```
+
 The `ApiAuthService` has useful methods for determining the currently authenticated user.
 
 ```php
