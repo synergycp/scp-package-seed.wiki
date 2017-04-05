@@ -7,7 +7,11 @@ $this->auth->only([
 ]);
 ```
 
-Will error if the user is not an Admin or Integration (e.g. client, install, no authentication).
+Will throw a 401 error if the user is not an Admin or Integration (e.g. client, install, no authentication).
+
+## Callback based on User Type
+
+You can use a callback based on the user type to check permissions, filter viewable results, etc.
 
 ```php
 $checkPerms = function () {
@@ -35,6 +39,6 @@ The closure callback is optional and you can combine with and without callback i
 $this->auth->only([
     'admin', // admins have access and no callback is run
     'integration' => $checkPerms, // integrations have access, $checkPerms is run
-    // Other users (clients, installs, unauthenticated users) do not have access (403 thrown).
+    // Other users (clients, installs, unauthenticated users) do not have access (401 thrown).
 ]);
 ```
