@@ -1,3 +1,4 @@
+## Permissions
 The `App\Auth\Permission\PermissionService` class checks the user permissions (admins and integrations are the only users that have permissions).
 
 ```php
@@ -15,7 +16,8 @@ if (!$this->permission->has(['system.integrations.read', 'system.integrations.wr
 
 ```
 
-The `ApiAuthService` has useful methods for determining the currently authenticated user.
+## Authentication Service
+The `App\Api\ApiAuthService` has useful methods for determining the currently authenticated user.
 
 ```php
 $this->auth->only([
