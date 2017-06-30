@@ -73,7 +73,14 @@ Using the API to delete (`$this->delete(...)`) the items you create (in the righ
 
 Mocks are classes that pretend to be another class. So if you had a Mock `Carbon` instance and called the `gt` method on it, the Mock would throw an error that the `gt` method is not mocked. If you ran `->shouldReceive('gt')`, the Mock would allow the `gt` function to be run. In this way, we can specify the exact methods we expect to be called on any mocked object when it is used by a Service we are testing. Also, we can check that the arguments sent to these methods are correct and we can specify return values for the mocked methods.
 
-Unit tests should only verify that **one single class** works as expected. If a class has any injected dependencies on other classes, those classes should be mocked. If the class fires any events, for instance, it should be done through a mocked `EventDispatcher`. Here's an example Unit Test using mocks:
+Unit tests should only verify that **one single class** works as expected. If a class has any injected dependencies on other classes, those classes should be mocked. If the class fires any events, for instance, it should be done through a mocked `EventDispatcher`.
+
+So the basic idea behind this form of unit testing is:
+
+- Prove that a single service class works as expected - i.e. when you call a certain method it performs the correct logic.
+- Prove that every class using that class works as expected - i.e. when you POST to some controller, it calls a certain method on your service. Since you've Mocked your service class, the method is not actually called but you can verify that it is called in the controller with the right arguments using the Mock.
+
+Here's an example Unit Test using mocks:
 
 ```php
 class Service
