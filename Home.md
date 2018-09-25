@@ -1,5 +1,24 @@
 Welcome to the SynergyCP Package Development wiki!
 
-SynergyCP Packages are like small [Laravel](https://laravel.com/docs/5.2/) applications. The default folder structure will be very familiar for anyone who has used Laravel, but you are free to modify it. Packages can register their own [Routes](https://laravel.com/docs/5.2/routing), [Service Providers](https://laravel.com/docs/5.2/providers), and can use [Database Migrations](https://laravel.com/docs/5.2/migrations).
+## Installation
+First, you will need to install the developer version of SynergyCP:
+
+ 1. Install the SynergyCP Docker swarm (you must run this as a user with sudo access). Warning: this is a very large application and can end up taking 20+GB of space due to all of the operating system files. You may delete those files from the system after the installation if you do not plan on testing OS reloads from your development server. They are located in `/scp/pxe/file/srv/`.
+    
+    ```bash
+    cd /tmp && wget https://install.synergycp.com/bm/app-dev.sh && bash app-dev.sh
+    ```
+    
+ 2. For convenience, it is recommended that you setup non-root access to docker using the instructions [here](http://askubuntu.com/questions/477551/how-can-i-use-docker-without-sudo).
+ 3. Add
+    
+    ```
+    127.0.0.1 dev.synergycp.com admin.dev.synergycp.com api.dev.synergycp.com 
+    ```
+    
+    to `/etc/hosts`. If you are running docker in a virtual machine or remote server, you should do this on your development machine and replace `127.0.0.1` with the IP of your VM/server.
+
+## Package Architecture
+SynergyCP Packages are like small [Laravel](https://laravel.com/docs/5.3/) applications. The default folder structure will be very familiar for anyone who has used Laravel, but you are free to modify it. Packages can register their own [Routes](https://laravel.com/docs/5.2/routing), [Service Providers](https://laravel.com/docs/5.2/providers), and can use [Database Migrations](https://laravel.com/docs/5.2/migrations).
 
 Please read through the links on the sidebar (to the right) for further information.
