@@ -18,6 +18,8 @@ First, you will need to install the developer version of SynergyCP:
     
     to `/etc/hosts`. If you are running docker in a virtual machine or remote server, you should do this on your development machine and replace `127.0.0.1` with the IP of your VM/server.
 
+ 4. If you're going to be working on the backend of Synergy please follow the [Editing Guidelines].
+
 If any issues appear during the installation, refer to the [troubleshooting guide](https://github.com/synergycp/onboarding/wiki/Troubleshooting) for solutions.
 
 ## Package Architecture
