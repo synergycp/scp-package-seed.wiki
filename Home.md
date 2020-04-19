@@ -18,6 +18,7 @@ First, you will need to install the developer version of SynergyCP:
     
     to `/etc/hosts`. If you are running docker in a virtual machine or remote server, you should do this on your development machine and replace `127.0.0.1` with the IP of your VM/server.
   4. You'll probably want to start by [Seeding the application with development data](Seeding-the-Application-with-default-data)
+  5. You'll want to familiarize yourself with the [developer environment URLs](https://github.com/synergycp/scp-package-seed/wiki/Developer-Environment-(Database-UI,-etc.))
 
 ## Package Architecture
 SynergyCP Packages are like small [Laravel](https://laravel.com/docs/5.3/) applications. The default folder structure will be very familiar for anyone who has used Laravel, but you are free to modify it. Packages can register their own [Routes](https://laravel.com/docs/5.2/routing), [Service Providers](https://laravel.com/docs/5.2/providers), and can use [Database Migrations](https://laravel.com/docs/5.2/migrations).
