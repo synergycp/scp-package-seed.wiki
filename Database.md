@@ -1,6 +1,9 @@
 ## Migrations
 All packages have full access to modifying the database schema via Laravel migrations. It is recommended, though not required, to prefix all table names with `pkg_<your package name>_`, e.g. `pkg_abuse_`.
 
+### Querying the Database
+We use [repositories](Repositories) to query the database.
+
 ### Creating a Migration
 To create a migration, run:
 
