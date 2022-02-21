@@ -27,8 +27,7 @@ class RdnsEventServiceProvider extends EventServiceProvider
 }
 ```
 
-Add your new `EventServiceProvider` to your packages' `providers.php` file, refer to [Service Providers](https://github.com/synergycp/scp-package-seed/wiki/Service-Providers). Only one EventServiceProvider is needed, but you can have multiple if you wish to organize your package that way.
-
+Add your new `EventServiceProvider` to your packages' `providers.php` file, refer to [Service Providers](https://github.com/synergycp/scp-package-seed/wiki/Service-Providers). Only one `EventServiceProvider` is needed, but you can have multiple if you wish to organize your package that way.
 
 ## **Setting Up a Listener to an Event**
 
