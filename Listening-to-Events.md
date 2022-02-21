@@ -11,11 +11,10 @@ use App\Support\EventServiceProvider;
 
 class RdnsEventServiceProvider extends EventServiceProvider
 {
-//a protected $listen array is need in the EventServiceProvider
   protected $listen = [
-    //set the event class to an array
+    // set the event you wish to listen to as the key in the mapping:
     CreatedEvent::class => [
-      //you can have multiple listeners for the same event
+      // And then an array of listeners as the value. You can have multiple listeners for the same event:
       EventLogger::class,
       SyncToServer::class,
     ],
