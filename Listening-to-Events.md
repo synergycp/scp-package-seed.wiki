@@ -1,11 +1,13 @@
 ## **Setting Up an EventServiceProvider**
 
-In order to add a listener to an event you’ll need to set up a new `EventServiceProvider` class. The naming convention for the new class should be the package name followed by `EventServiceProvider`. It should inherit the `EventServiceProvider` class.
+In order to add a listener to an event you’ll need to ensure your package has an `EventServiceProvider` class. It should inherit the base `App\Support\EventServiceProvider` class.
 
 ```
 <?php
 
 namespace Packages\Rdns\App;
+
+use App\Support\EventServiceProvider;
 
 class RdnsEventServiceProvider extends EventServiceProvider
 {
